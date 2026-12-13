@@ -1,12 +1,17 @@
 'use client';
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion } from 'framer-motion';
+import FacilityCard from '../components/FacilityCard';
+import FacilitySkeleton from '../components/FacilitySkeleton';
+import { FadeInSection, StaggerGrid } from '../components/MotionPrimitives';
+import WavyButton from '../components/WavyButton';
 
 const AllFacilities = () => {
     const [facilities, setFacilities] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
+    const [selectedSport, setSelectedSport] = useState('All');
 
     useEffect(() => {
         const fetchFacilities = async () => {
@@ -14,9 +19,9 @@ const AllFacilities = () => {
                 const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:5000';
                 const res = await fetch(`${baseUrl}/api/facilities`);
 
-                const contentType = res.headers.get("content-type");
-                if (!contentType || !contentType.includes("application/json")) {
-                    console.error("Expected JSON response, but received non-JSON content.");
+                const contentType = res.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    console.error('Expected JSON response, but received non-JSON content.');
                     setFacilities([]);
                     return;
                 }
@@ -38,24 +43,29 @@ const AllFacilities = () => {
         fetchFacilities();
     }, []);
 
-    const filteredFacilities = facilities.filter(facility =>
-        facility.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        facility.location?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-[#031637] flex items-center justify-center">
-                <p className="text-white text-xl">Loading facilities...</p>
-            </div>
+    const sportCategories = useMemo(() => {
+        const uniqueTypes = new Set(
+            facilities
+                .map((f) => f.sportType || f.facility_type)
+                .filter(Boolean)
         );
-    }
+        return ['All', ...Array.from(uniqueTypes)];
+    }, [facilities]);
+
+    const filteredFacilities = facilities.filter((facility) => {
+        const matchesSearch =
+            facility.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            facility.location?.toLowerCase().includes(searchTerm.toLowerCase());
+        const type = facility.sportType || facility.facility_type || '';
+        const matchesSport = selectedSport === 'All' || type === selectedSport;
+        return matchesSearch && matchesSport;
+    });
 
     return (
         <div className="min-h-screen bg-[#031637] py-12">
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header */}
-                <div className="flex flex-col md:flex-row justify-between items-center mb-10">
+                <FadeInSection className="flex flex-col md:flex-row justify-between items-center mb-8 gap-6">
                     <div>
                         <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
                             All Facilities
@@ -66,80 +76,71 @@ const AllFacilities = () => {
                     </div>
 
                     {/* Search Bar */}
-                    <div className="mt-6 md:mt-0">
+                    <div className="w-full md:w-auto">
                         <input
                             type="text"
                             placeholder="Search by name or location..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="bg-[#0A1F3D] border border-white/10 rounded-2xl px-6 py-3.5 text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] w-full md:w-96"
+                            className="bg-[#0A1F3D] border border-white/10 rounded-2xl px-6 py-3.5 text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] w-full md:w-96 transition"
                         />
                     </div>
-                </div>
+                </FadeInSection>
+
+                {/* Sport Category Filters */}
+                {!loading && sportCategories.length > 1 && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35 }}
+                        className="flex flex-wrap gap-3 mb-10"
+                    >
+                        {sportCategories.map((sport) => {
+                            const isActive = selectedSport === sport;
+                            return (
+                                <WavyButton
+                                    key={sport}
+                                    variant={isActive ? 'primary' : 'ghost'}
+                                    onClick={() => setSelectedSport(sport)}
+                                    className="px-4 py-2 rounded-xl text-sm font-semibold"
+                                >
+                                    {sport}
+                                </WavyButton>
+                            );
+                        })}
+                    </motion.div>
+                )}
 
                 {/* Facilities Grid */}
-                {filteredFacilities.length === 0 ? (
-                    <div className="text-center py-20 text-white/60 text-xl">
-                        No facilities found matching your search.
+                {loading ? (
+                    <FacilitySkeleton count={8} />
+                ) : filteredFacilities.length === 0 ? (
+                    <div className="text-center py-20 space-y-4">
+                        <p className="text-white/60 text-xl">
+                            No facilities found matching your search.
+                        </p>
+                        {(searchTerm || selectedSport !== 'All') && (
+                            <WavyButton
+                                variant="outline"
+                                onClick={() => {
+                                    setSearchTerm('');
+                                    setSelectedSport('All');
+                                }}
+                                className="px-6 py-3 rounded-xl font-semibold text-sm"
+                            >
+                                Reset Filters
+                            </WavyButton>
+                        )}
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                         {filteredFacilities.map((facility) => (
-                            <div
+                            <FacilityCard
                                 key={facility._id || facility.id}
-                                className="bg-[#0A1F3D] rounded-3xl flex flex-col justify-between overflow-hidden group hover:shadow-2xl hover:shadow-[#00D4FF]/10 transition-all duration-300 border border-white/5 hover:border-[#00D4FF]/30"
-                            >
-                                <div className="relative h-56 overflow-hidden">
-                                    <Image
-                                        src={facility.image || '/placeholder.jpg'}
-                                        alt={facility.name}
-                                        fill
-                                        className="object-cover group-hover:scale-110 transition-transform duration-500"
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                                    />
-                                    <div className="absolute top-4 right-4 bg-black/70 text-white text-xs font-medium px-3 py-1 rounded-full">
-                                        {facility.sportType || facility.facility_type || 'Multi-Sport'}
-                                    </div>
-                                </div>
-
-                                <div className="p-6 flex flex-col flex-1">
-                                    <h3 className="text-xl font-semibold text-white line-clamp-2">
-                                        {facility.name}
-                                    </h3>
-
-                                    <p className="text-white/60 text-sm mt-1">
-                                        {facility.location}
-                                    </p>
-
-                                    {/* Rating & Price */}
-                                    <div className="flex justify-between items-center mt-6">
-                                        <div className="flex items-center gap-1">
-                                            <span className="text-[#00D4FF]">★</span>
-                                            <span className="text-white font-medium">
-                                                {facility.booking_count || 0}
-                                            </span>
-                                        </div>
-
-                                        <div>
-                                            <span className="text-[#00D4FF] font-bold text-xl">
-                                                ৳{facility.price_per_hour}
-                                            </span>
-                                            <span className="text-white/50 text-sm">/hr</span>
-                                        </div>
-                                    </div>
-
-                                    <Link 
-                                        href={`/facility/${facility._id?.toString() || facility.id}`}
-                                        className="mt-auto pt-6"
-                                    >
-                                        <button className="w-full bg-[#00D4FF] hover:bg-[#00B8E0] text-[#031637] font-semibold py-3.5 rounded-2xl transition-all duration-200 hover:scale-[1.02]">
-                                            View Details & Book
-                                        </button>
-                                    </Link>
-                                </div>
-                            </div>
+                                facility={facility}
+                            />
                         ))}
-                    </div>
+                    </StaggerGrid>
                 )}
             </div>
         </div>
