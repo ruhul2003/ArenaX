@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, MapPin, Users, Star, ShieldCheck } from 'lucide-react';
-import BookButton from '../../components/BookButton'; 
+import { MapPin, Users, Star, ShieldCheck, Clock, ScrollText } from 'lucide-react';
+import BookButton from '../../components/BookButton';
+import BackWavyLink from '../../components/BackWavyLink';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 
@@ -25,9 +25,7 @@ const FacilityDetails = async ({ params }) => {
                 <div className="text-red-500 mb-4 text-7xl">⚠️</div>
                 <h2 className="text-4xl font-bold mb-2">Invalid Request</h2>
                 <p className="text-white/60 mb-6">Facility identifier is missing or corrupted.</p>
-                <Link href="/all-facilities" className="bg-white/10 text-white px-6 py-3 rounded-xl">
-                    ← Return to Browse
-                </Link>
+                <BackWavyLink href="/all-facilities" label="Return to Browse" />
             </div>
         );
     }
@@ -35,11 +33,11 @@ const FacilityDetails = async ({ params }) => {
     let token = null;
     try {
         const sessionData = await auth.api.getToken({
-            headers: await headers()
+            headers: await headers(),
         });
         token = sessionData?.token || null;
     } catch (tokenErr) {
-        console.error("Token verification parsing context error:", tokenErr);
+        console.error('Token verification parsing context error:', tokenErr);
     }
 
     let facility = null;
@@ -47,28 +45,28 @@ const FacilityDetails = async ({ params }) => {
 
     try {
         const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:5000';
-        
+
         const res = await fetch(`${baseUrl}/api/facility/${id}`, {
             headers: {
-                "Authorization": token ? `Bearer ${token}` : "",
-                "Content-Type": "application/json"
+                Authorization: token ? `Bearer ${token}` : '',
+                'Content-Type': 'application/json',
             },
-            cache: 'no-store', 
+            cache: 'no-store',
         });
 
         if (!res.ok) {
             throw new Error(`Venue configurations unavailable. Server responded with code: ${res.status}`);
         }
 
-        const contentType = res.headers.get("content-type");
-        if (!contentType || !contentType.includes("application/json")) {
-            throw new Error("Server returned non-JSON data format. Verification routing issue.");
+        const contentType = res.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+            throw new Error('Server returned non-JSON data format. Verification routing issue.');
         }
 
         facility = await res.json();
     } catch (err) {
-        console.error("Facility fetch failed safely tracked:", err);
-        error = err.message || "Failed to retrieve listing metrics.";
+        console.error('Facility fetch failed safely tracked:', err);
+        error = err.message || 'Failed to retrieve listing metrics.';
     }
 
     if (error || !facility) {
@@ -77,12 +75,7 @@ const FacilityDetails = async ({ params }) => {
                 <div className="text-red-500 mb-4 text-7xl">⚠️</div>
                 <h2 className="text-4xl font-bold mb-2">Venue Not Found</h2>
                 <p className="text-white/60 mb-6 max-w-md">{error}</p>
-                <Link 
-                    href="/all-facilities" 
-                    className="bg-white/10 hover:bg-white/20 border border-white/10 text-white font-medium px-6 py-3 rounded-xl transition duration-200"
-                >
-                    ← Return to Browse
-                </Link>
+                <BackWavyLink href="/all-facilities" label="Return to Browse" />
             </div>
         );
     }
@@ -90,22 +83,15 @@ const FacilityDetails = async ({ params }) => {
     return (
         <div className="min-h-screen bg-[#031637] text-white py-12 px-6">
             <div className="max-w-6xl mx-auto">
-                <Link 
-                    href="/all-facilities" 
-                    className="flex items-center gap-2 text-white/60 hover:text-[#00D4FF] transition mb-8 group w-fit"
-                >
-                    <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" /> 
-                    Back to Listings
-                </Link>
+                <BackWavyLink href="/all-facilities" label="Back to Listings" />
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                   
                     <div className="lg:col-span-7 space-y-8">
                         <div className="relative rounded-3xl overflow-hidden aspect-[16/10] shadow-2xl border border-white/5 bg-[#0A1F3D]">
-                            <Image 
-                                src={facility?.image || '/placeholder.jpg'} 
-                                alt={facility?.name || "Premium Arena"} 
-                                fill 
+                            <Image
+                                src={facility?.image || '/placeholder.jpg'}
+                                alt={facility?.name || 'Premium Arena'}
+                                fill
                                 className="object-cover hover:scale-105 transition-transform duration-700"
                                 priority
                                 sizes="(max-width: 768px) 100vw, 700px"
@@ -115,21 +101,32 @@ const FacilityDetails = async ({ params }) => {
                         <div className="bg-[#0A1F3D] p-8 rounded-3xl border border-white/5">
                             <h2 className="text-2xl font-semibold mb-4">About the Venue</h2>
                             <p className="text-white/70 leading-relaxed text-lg whitespace-pre-line">
-                                {facility?.description || "No description provided."}
+                                {facility?.description || 'No description provided.'}
                             </p>
                         </div>
+
+                        {facility?.rules && (
+                            <div className="bg-[#0A1F3D] p-8 rounded-3xl border border-white/5">
+                                <h2 className="text-xl font-semibold mb-3 flex items-center gap-2 text-[#00D4FF]">
+                                    <ScrollText size={20} /> Ground Rules &amp; Guidelines
+                                </h2>
+                                <p className="text-white/70 leading-relaxed whitespace-pre-line">
+                                    {facility.rules}
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     <div className="lg:col-span-5 space-y-6">
                         <div className="bg-[#0A1F3D] p-8 rounded-3xl border border-white/10 shadow-xl">
                             <h1 className="text-4xl font-bold mb-2 tracking-tight">{facility?.name}</h1>
-                            
+
                             <div className="flex items-center gap-2 text-[#00D4FF] mb-6">
-                                <MapPin size={18} /> 
+                                <MapPin size={18} />
                                 <span className="font-medium">{facility?.location}</span>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4 mb-8">
+                            <div className="grid grid-cols-2 gap-4 mb-6">
                                 <div className="bg-[#031637] p-4 rounded-xl text-center border border-white/5">
                                     <Users className="mx-auto mb-2 text-[#00D4FF]" size={24} />
                                     <p className="text-sm text-white/50">Capacity</p>
@@ -142,6 +139,17 @@ const FacilityDetails = async ({ params }) => {
                                 </div>
                             </div>
 
+                            {facility?.timings && (
+                                <div className="mb-6 bg-[#031637] px-4 py-3 rounded-xl border border-white/5 flex items-center justify-between text-sm">
+                                    <span className="text-white/60 flex items-center gap-2">
+                                        <Clock size={16} className="text-[#00D4FF]" /> Operating Hours
+                                    </span>
+                                    <span className="font-semibold text-white">
+                                        {facility.timings.open || '08:00'} – {facility.timings.close || '22:00'}
+                                    </span>
+                                </div>
+                            )}
+
                             <div className="mb-8 bg-[#031637]/50 p-4 rounded-2xl border border-white/5">
                                 <p className="text-white/50 text-xs uppercase tracking-widest font-semibold mb-1">Hourly Rate</p>
                                 <p className="text-5xl font-extrabold text-[#00D4FF]">
@@ -150,10 +158,10 @@ const FacilityDetails = async ({ params }) => {
                                 </p>
                             </div>
 
-                            <BookButton 
-                                facilityId={facility?._id?.toString() || facility?.id?.toString() || ""} 
-                                facilityName={facility?.name || ""} 
-                                hourlyRate={facility?.price_per_hour || 0} 
+                            <BookButton
+                                facilityId={facility?._id?.toString() || facility?.id?.toString() || ''}
+                                facilityName={facility?.name || ''}
+                                hourlyRate={facility?.price_per_hour || 0}
                             />
                         </div>
 
