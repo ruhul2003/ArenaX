@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env*
+!.env.example
+
+# Next.js build outputs
+.next/
+out/
+
+# Vercel
+.vercel
+
+# Logs & OS files
+*.log
+.DS_Store
