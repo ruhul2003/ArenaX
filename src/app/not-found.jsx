@@ -28,10 +28,10 @@ export default function NotFound() {
                     <HelpCircle size={40} />
                 </motion.div>
 
-                <h1 className="text-8xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00D4FF] to-blue-500 mb-2">
+                <h1 className="text-6xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00D4FF] to-blue-500 mb-2">
                     404
                 </h1>
-                <h2 className="text-2xl font-bold tracking-tight mb-3">
+                <h2 className="text-xl font-bold tracking-tight mb-2">
                     Out of Bounds!
                 </h2>
                 <p className="text-white/60 text-sm mb-8 max-w-sm mx-auto leading-relaxed">

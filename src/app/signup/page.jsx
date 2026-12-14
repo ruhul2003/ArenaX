@@ -71,11 +71,11 @@ const SignupPage = () => {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-xl w-full"
             >
-                <div className="text-center mb-10">
-                    <h1 className="text-4xl font-bold text-white tracking-tight">
+                <div className="text-center mb-8">
+                    <h1 className="text-3xl font-bold text-white tracking-tight">
                         Arena<span className="text-[#00D4FF]">X</span>
                     </h1>
-                    <p className="text-white/70 mt-2 text-lg">Create your account</p>
+                    <p className="text-white/65 mt-1.5 text-sm">Create your account</p>
                 </div>
 
                 <div className="bg-[#0A1F3D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl space-y-6">
@@ -153,7 +153,7 @@ const SignupPage = () => {
                         <WavyButton
                             type="submit"
                             disabled={loading}
-                            className="w-full font-semibold py-4 rounded-2xl text-lg"
+                            className="w-full font-semibold py-3.5 rounded-2xl text-base"
                         >
                             {loading ? (
                                 <>
@@ -179,9 +179,9 @@ const SignupPage = () => {
                             onClick={handleGoogleSignin}
                             type="button"
                             variant="ghost"
-                            className="w-full font-semibold py-4 rounded-2xl text-lg"
+                            className="w-full font-semibold py-3.5 rounded-2xl text-sm"
                         >
-                            <FcGoogle size={24} /> Sign in with Google
+                            <FcGoogle size={20} /> Sign in with Google
                         </WavyButton>
                     </div>
                 </div>

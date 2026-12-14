@@ -8,6 +8,7 @@ ArenaX makes it easy to find and book local sports spaces like football pitches,
 
 - **Smart Search & Sport Filters**: Instantly look up venues by name, location, or sport category.
 - **Interactive Motion & Wavy Hover Buttons**: Smooth Framer Motion page reveals, staggered card grids, animated modals, and liquid wavy hover buttons (`WavyButton`) across the interface.
+- **Minimal Typography**: Styled with Google's `Plus Jakarta Sans` font and a clean, compact hero section.
 - **Easy Booking**: See hourly pricing, operating hours, ground rules, and reserve time slots seamlessly.
 - **Secure Login**: User authentication integrated with email/password and Google Sign-In via Better Auth.
 - **Mobile Friendly**: A fully responsive dark-themed interface built for desktop and mobile devices.
