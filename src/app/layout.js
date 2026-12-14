@@ -1,8 +1,16 @@
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import { Toaster } from 'react-hot-toast';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+    subsets: ['latin'],
+    weight: ['400', '500', '600', '700'],
+    variable: '--font-plus-jakarta',
+    display: 'swap',
+});
 
 export const metadata = {
     title: 'ArenaX | Sports Venue Booking Platform',
@@ -11,8 +19,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
     return (
-        <html data-theme="light" lang="en">
-            <body className="min-h-screen flex flex-col bg-[#031637] text-white antialiased">
+        <html data-theme="light" lang="en" className={plusJakartaSans.variable}>
+            <body className={`${plusJakartaSans.className} min-h-screen flex flex-col bg-[#031637] text-white antialiased`}>
                 <NavBar />
                 <main className="flex-grow">
                     {children}
