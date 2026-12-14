@@ -49,10 +49,10 @@ const FeaturedFacilities = () => {
                 {/* Header Section */}
                 <FadeInSection className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+                        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
                             Featured Facilities
                         </h2>
-                        <p className="text-white/70 mt-2 text-base">
+                        <p className="text-white/65 mt-1.5 text-sm md:text-base">
                             Handpicked top-rated sports venues just for you
                         </p>
                     </div>
@@ -60,9 +60,9 @@ const FeaturedFacilities = () => {
                     <WavyButton
                         href="/all-facilities"
                         variant="outline"
-                        className="font-semibold text-sm uppercase tracking-wider px-5 py-2.5 rounded-xl"
+                        className="font-semibold text-xs uppercase tracking-wider px-4 py-2 rounded-xl"
                     >
-                        View All Venues <ArrowRight size={16} />
+                        View All Venues <ArrowRight size={15} />
                     </WavyButton>
                 </FadeInSection>
 
