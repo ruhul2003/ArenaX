@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     background-color: #031637;
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   }
 
   body {
     background-color: #031637;
     color: #ffffff;
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
     overflow-x: hidden;
   }
 
