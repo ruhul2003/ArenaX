@@ -98,9 +98,9 @@ const FacilityDetails = async ({ params }) => {
                             />
                         </div>
 
-                        <div className="bg-[#0A1F3D] p-8 rounded-3xl border border-white/5">
-                            <h2 className="text-2xl font-semibold mb-4">About the Venue</h2>
-                            <p className="text-white/70 leading-relaxed text-lg whitespace-pre-line">
+                        <div className="bg-[#0A1F3D] p-7 rounded-3xl border border-white/5">
+                            <h2 className="text-xl font-semibold mb-3">About the Venue</h2>
+                            <p className="text-white/70 leading-relaxed text-sm md:text-base whitespace-pre-line">
                                 {facility?.description || 'No description provided.'}
                             </p>
                         </div>
@@ -118,10 +118,10 @@ const FacilityDetails = async ({ params }) => {
                     </div>
 
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="bg-[#0A1F3D] p-8 rounded-3xl border border-white/10 shadow-xl">
-                            <h1 className="text-4xl font-bold mb-2 tracking-tight">{facility?.name}</h1>
+                        <div className="bg-[#0A1F3D] p-7 rounded-3xl border border-white/10 shadow-xl">
+                            <h1 className="text-2xl md:text-3xl font-bold mb-2 tracking-tight">{facility?.name}</h1>
 
-                            <div className="flex items-center gap-2 text-[#00D4FF] mb-6">
+                            <div className="flex items-center gap-2 text-sm text-[#00D4FF] mb-6">
                                 <MapPin size={18} />
                                 <span className="font-medium">{facility?.location}</span>
                             </div>
@@ -150,11 +150,11 @@ const FacilityDetails = async ({ params }) => {
                                 </div>
                             )}
 
-                            <div className="mb-8 bg-[#031637]/50 p-4 rounded-2xl border border-white/5">
+                            <div className="mb-7 bg-[#031637]/50 p-4 rounded-2xl border border-white/5">
                                 <p className="text-white/50 text-xs uppercase tracking-widest font-semibold mb-1">Hourly Rate</p>
-                                <p className="text-5xl font-extrabold text-[#00D4FF]">
+                                <p className="text-3xl md:text-4xl font-extrabold text-[#00D4FF]">
                                     ৳{facility?.price_per_hour}
-                                    <span className="text-sm text-white/40 font-normal tracking-normal ml-2">/ hour</span>
+                                    <span className="text-xs text-white/40 font-normal tracking-normal ml-2">/ hour</span>
                                 </p>
                             </div>
 

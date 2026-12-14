@@ -67,10 +67,10 @@ const AllFacilities = () => {
                 {/* Header */}
                 <FadeInSection className="flex flex-col md:flex-row justify-between items-center mb-8 gap-6">
                     <div>
-                        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+                        <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
                             All Facilities
                         </h1>
-                        <p className="text-white/70 mt-2 text-lg">
+                        <p className="text-white/65 mt-1.5 text-sm md:text-base">
                             {filteredFacilities.length} sports venues available
                         </p>
                     </div>
@@ -82,7 +82,7 @@ const AllFacilities = () => {
                             placeholder="Search by name or location..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="bg-[#0A1F3D] border border-white/10 rounded-2xl px-6 py-3.5 text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] w-full md:w-96 transition"
+                            className="bg-[#0A1F3D] border border-white/10 rounded-xl px-5 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] w-full md:w-88 transition"
                         />
                     </div>
                 </FadeInSection>
