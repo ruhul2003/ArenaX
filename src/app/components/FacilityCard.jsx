@@ -24,17 +24,17 @@ export default function FacilityCard({ facility }) {
                 </div>
             </div>
 
-            <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-semibold text-white line-clamp-2">
+            <div className="p-5 flex flex-col flex-1">
+                <h3 className="text-lg font-semibold text-white line-clamp-2">
                     {facility.name}
                 </h3>
 
-                <p className="text-white/60 text-sm mt-1">
+                <p className="text-white/60 text-xs mt-1">
                     {facility.location}
                 </p>
 
-                <div className="flex justify-between items-center mt-6">
-                    <div className="flex items-center gap-1">
+                <div className="flex justify-between items-center mt-5">
+                    <div className="flex items-center gap-1 text-sm">
                         <span className="text-[#00D4FF]">★</span>
                         <span className="text-white font-medium">
                             {facility.booking_count || 0}
@@ -42,15 +42,15 @@ export default function FacilityCard({ facility }) {
                     </div>
 
                     <div>
-                        <span className="text-[#00D4FF] font-bold text-xl">
+                        <span className="text-[#00D4FF] font-bold text-lg">
                             ৳{facility.price_per_hour}
                         </span>
-                        <span className="text-white/50 text-sm">/hr</span>
+                        <span className="text-white/50 text-xs">/hr</span>
                     </div>
                 </div>
 
-                <Link href={`/facility/${facilityId}`} className="mt-auto pt-6 block">
-                    <WavyButton className="w-full font-semibold py-3.5 rounded-2xl">
+                <Link href={`/facility/${facilityId}`} className="mt-auto pt-5 block">
+                    <WavyButton className="w-full font-semibold py-3 rounded-xl text-sm">
                         View Details &amp; Book
                     </WavyButton>
                 </Link>

@@ -19,11 +19,11 @@ function Footer() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-12 lg:gap-8 mb-12">
                     {/* BRAND */}
                     <div className="sm:col-span-2 md:col-span-3 lg:col-span-2">
-                        <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                        <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">
                             Arena<span className="text-[#00D4FF]">X</span>
                         </h1>
 
-                        <p className="text-[#777] mt-4 leading-relaxed max-w-sm">
+                        <p className="text-[#777] text-sm mt-4 leading-relaxed max-w-sm">
                             ArenaX makes sports field booking simple and seamless by connecting players with top-quality turfs and arenas. Using a modern and user-friendly platform, we help teams and sports lovers find, schedule, and book the perfect field for every match, training session, and tournament.
                         </p>
 
@@ -53,8 +53,8 @@ function Footer() {
 
                     {/* PRODUCTS */}
                     <div>
-                        <h1 className="text-[18px] font-semibold">Products</h1>
-                        <ul className="text-[#777] mt-3 flex flex-col gap-2">
+                        <h1 className="text-base font-semibold">Products</h1>
+                        <ul className="text-[#777] text-sm mt-3 flex flex-col gap-2">
                             <li className="hover:text-white cursor-pointer transition-colors">Features</li>
                             <li className="hover:text-white cursor-pointer transition-colors">Pricing</li>
                             <li className="hover:text-white cursor-pointer transition-colors">Integrations</li>
@@ -63,8 +63,8 @@ function Footer() {
 
                     {/* COMPANY */}
                     <div>
-                        <h1 className="text-[18px] font-semibold">Company</h1>
-                        <ul className="text-[#777] mt-3 flex flex-col gap-2">
+                        <h1 className="text-base font-semibold">Company</h1>
+                        <ul className="text-[#777] text-sm mt-3 flex flex-col gap-2">
                             <li className="hover:text-white cursor-pointer transition-colors">About</li>
                             <li className="hover:text-white cursor-pointer transition-colors">Blog</li>
                             <li className="hover:text-white cursor-pointer transition-colors">Careers</li>
@@ -74,8 +74,8 @@ function Footer() {
 
                     {/* RESOURCES */}
                     <div>
-                        <h1 className="text-[18px] font-semibold">Resources</h1>
-                        <ul className="text-[#777] mt-3 flex flex-col gap-2">
+                        <h1 className="text-base font-semibold">Resources</h1>
+                        <ul className="text-[#777] text-sm mt-3 flex flex-col gap-2">
                             <li className="hover:text-white cursor-pointer transition-colors">Documentation</li>
                             <li className="hover:text-white cursor-pointer transition-colors">Help Center</li>
                             <li className="hover:text-white cursor-pointer transition-colors">Community</li>
@@ -84,7 +84,7 @@ function Footer() {
                     </div>
 
                     <div>
-                        <h1 className="text-[18px] font-semibold">Contact Us</h1>
+                        <h1 className="text-base font-semibold">Contact Us</h1>
                         <div className="mt-4 flex flex-col gap-4 text-[#777] text-sm">
                             <div className="flex items-start gap-3">
                                 <MdEmail size={20} className="text-[#00D4FF] mt-0.5" />
