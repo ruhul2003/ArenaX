@@ -28,27 +28,27 @@ export default function OfferCard({ offer }) {
                 <div className={`absolute inset-0 bg-gradient-to-t ${offer.color} opacity-40`} />
             </div>
 
-            <div className="p-7 flex flex-col flex-1">
-                <h3 className="text-2xl font-semibold text-white">
+            <div className="p-6 flex flex-col flex-1">
+                <h3 className="text-lg font-semibold text-white">
                     {offer.title}
                 </h3>
-                <p className="text-[#00D4FF] font-medium mt-1">{offer.subtitle}</p>
+                <p className="text-[#00D4FF] text-sm font-medium mt-1">{offer.subtitle}</p>
 
-                <p className="text-white/70 mt-4 leading-relaxed flex-1">
+                <p className="text-white/65 text-sm mt-3 leading-relaxed flex-1">
                     {offer.description}
                 </p>
 
-                <div className="flex items-center gap-2 mt-6 text-sm text-white/60">
-                    <Clock size={18} />
+                <div className="flex items-center gap-2 mt-5 text-xs text-white/55">
+                    <Clock size={16} />
                     <span>{offer.validity}</span>
                 </div>
 
                 <WavyButton
                     onClick={handleClaim}
-                    className="mt-8 w-full font-semibold py-4 rounded-2xl"
+                    className="mt-6 w-full font-semibold py-3 rounded-xl text-sm"
                 >
                     Claim This Offer
-                    <ArrowRight size={20} />
+                    <ArrowRight size={16} />
                 </WavyButton>
             </div>
         </StaggerCard>

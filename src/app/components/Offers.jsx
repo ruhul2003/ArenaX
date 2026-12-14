@@ -43,10 +43,10 @@ const Offers = () => {
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header */}
                 <FadeInSection className="text-center mb-12">
-                    <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
                         Special <span className="text-[#00D4FF]">Offers</span>
                     </h2>
-                    <p className="text-white/70 mt-3 text-lg">
+                    <p className="text-white/65 mt-2 text-sm md:text-base">
                         Grab these limited time deals and play more for less
                     </p>
                 </FadeInSection>
