@@ -31,7 +31,7 @@ const NavBar = () => {
             <nav className="max-w-7xl mx-auto px-5 md:px-6 py-3 md:py-4">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
-                    <Link href="/" className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                    <Link href="/" className="text-xl md:text-2xl font-bold text-white tracking-tight">
                         Arena<span className="text-[#00D4FF]">X</span>
                     </Link>
 
@@ -43,7 +43,7 @@ const NavBar = () => {
                                 <li key={item.href} className="relative py-1">
                                     <Link
                                         href={item.href}
-                                        className={`text-base font-medium transition duration-200 ${
+                                        className={`text-sm font-medium transition duration-200 ${
                                             isActive ? 'text-[#00D4FF]' : 'hover:text-[#00D4FF]'
                                         }`}
                                     >
@@ -70,13 +70,13 @@ const NavBar = () => {
                                 <WavyButton
                                     href="/login"
                                     variant="ghost"
-                                    className="px-5 py-2 text-base font-medium rounded-xl border-transparent"
+                                    className="px-4 py-2 text-sm font-medium rounded-xl border-transparent"
                                 >
                                     Login
                                 </WavyButton>
                                 <WavyButton
                                     href="/signup"
-                                    className="font-semibold px-6 py-2.5 text-base rounded-xl"
+                                    className="font-semibold px-5 py-2 text-sm rounded-xl"
                                 >
                                     Sign Up
                                 </WavyButton>
