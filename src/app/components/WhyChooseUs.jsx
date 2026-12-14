@@ -33,11 +33,11 @@ const WhyChooseUs = () => {
         <div className="py-20 w-full mx-auto bg-[#031637]">
             <div className="max-w-9/12 mx-auto px-6">
                 {/* Heading */}
-                <FadeInSection className="text-center mb-14">
-                    <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+                <FadeInSection className="text-center mb-12">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
                         Why Choose <span className="text-[#00D4FF]">ArenaX</span>
                     </h2>
-                    <p className="text-white/70 mt-3 text-lg max-w-2xl mx-auto">
+                    <p className="text-white/65 mt-2 text-sm md:text-base max-w-xl mx-auto">
                         We make sports venue booking simple, reliable, and enjoyable
                     </p>
                 </FadeInSection>
@@ -56,11 +56,11 @@ const WhyChooseUs = () => {
                                 {feature.icon}
                             </motion.div>
 
-                            <h3 className="text-2xl font-semibold text-white mb-3">
+                            <h3 className="text-lg font-semibold text-white mb-2">
                                 {feature.title}
                             </h3>
 
-                            <p className="text-white/70 leading-relaxed">
+                            <p className="text-sm text-white/65 leading-relaxed">
                                 {feature.description}
                             </p>
                         </StaggerCard>
