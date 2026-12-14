@@ -20,7 +20,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
     return (
         <html data-theme="light" lang="en" className={plusJakartaSans.variable}>
-            <body className={`${plusJakartaSans.className} min-h-screen flex flex-col bg-[#031637] text-white antialiased`}>
+            <body className={`${plusJakartaSans.className} min-h-screen flex flex-col bg-[#070B0E] text-white antialiased`}>
                 <NavBar />
                 <main className="flex-grow">
                     {children}

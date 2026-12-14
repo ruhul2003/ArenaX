@@ -62,7 +62,7 @@ const AllFacilities = () => {
     });
 
     return (
-        <div className="min-h-screen bg-[#031637] py-12">
+        <div className="min-h-screen bg-[#070B0E] py-12">
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header */}
                 <FadeInSection className="flex flex-col md:flex-row justify-between items-center mb-8 gap-6">
@@ -82,7 +82,7 @@ const AllFacilities = () => {
                             placeholder="Search by name or location..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="bg-[#0A1F3D] border border-white/10 rounded-xl px-5 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] w-full md:w-88 transition"
+                            className="bg-[#10171D] border border-white/10 rounded-xl px-5 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A] w-full md:w-88 transition"
                         />
                     </div>
                 </FadeInSection>

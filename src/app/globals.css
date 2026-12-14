@@ -7,19 +7,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #031637;
+    background-color: #070B0E;
     font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   }
 
   body {
-    background-color: #031637;
+    background-color: #070B0E;
     color: #ffffff;
     font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(0, 212, 255, 0.3);
+    background-color: rgba(16, 232, 138, 0.3);
     color: #ffffff;
   }
 }

@@ -118,7 +118,7 @@ export default function BookButton({ facilityId, hourlyRate, facilityName }) {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.92, y: 16 }}
                             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                            className="bg-[#020c24] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+                            className="bg-[#05080A] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
                         >
                             <button
                                 onClick={() => setIsOpen(false)}
@@ -138,26 +138,26 @@ export default function BookButton({ facilityId, hourlyRate, facilityName }) {
                             <form onSubmit={handleFormSubmit} className="space-y-4">
                                 <div>
                                     <label className="block text-xs font-semibold text-white/70 mb-2 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Calendar className="w-3.5 h-3.5 text-[#00D4FF]" /> Select Date
+                                        <Calendar className="w-3.5 h-3.5 text-[#10E88A]" /> Select Date
                                     </label>
                                     <input
                                         type="date"
                                         required
                                         value={bookingDate}
                                         onChange={(e) => setBookingDate(e.target.value)}
-                                        className="w-full bg-[#031637] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00D4FF] transition"
+                                        className="w-full bg-[#070B0E] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#10E88A] transition"
                                     />
                                 </div>
 
                                 <div>
                                     <label className="block text-xs font-semibold text-white/70 mb-2 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Clock className="w-3.5 h-3.5 text-[#00D4FF]" /> Desired Time Slot
+                                        <Clock className="w-3.5 h-3.5 text-[#10E88A]" /> Desired Time Slot
                                     </label>
                                     <select
                                         required
                                         value={timeSlot}
                                         onChange={(e) => setTimeSlot(e.target.value)}
-                                        className="w-full bg-[#031637] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00D4FF] transition appearance-none"
+                                        className="w-full bg-[#070B0E] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#10E88A] transition appearance-none"
                                     >
                                         <option value="" disabled hidden>Choose an active slot...</option>
                                         {availableSlots.map((slot, index) => (
@@ -170,7 +170,7 @@ export default function BookButton({ facilityId, hourlyRate, facilityName }) {
 
                                 <div>
                                     <label className="block text-xs font-semibold text-white/70 mb-2 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Clock className="w-3.5 h-3.5 text-[#00D4FF]" /> Duration (Hours)
+                                        <Clock className="w-3.5 h-3.5 text-[#10E88A]" /> Duration (Hours)
                                     </label>
                                     <input
                                         type="number"
@@ -178,13 +178,13 @@ export default function BookButton({ facilityId, hourlyRate, facilityName }) {
                                         required
                                         value={hours}
                                         onChange={(e) => setHours(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                                        className="w-full bg-[#031637] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00D4FF] transition"
+                                        className="w-full bg-[#070B0E] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#10E88A] transition"
                                     />
                                 </div>
 
-                                <div className="bg-[#031637]/50 border border-white/5 rounded-xl p-4 flex items-center justify-between">
+                                <div className="bg-[#070B0E]/50 border border-white/5 rounded-xl p-4 flex items-center justify-between">
                                     <span className="text-sm text-white/70 font-medium">Calculated Booking Cost:</span>
-                                    <div className="text-xl font-bold text-[#00D4FF] flex items-center gap-0.5">
+                                    <div className="text-xl font-bold text-[#10E88A] flex items-center gap-0.5">
                                         ৳ {totalBill}
                                     </div>
                                 </div>

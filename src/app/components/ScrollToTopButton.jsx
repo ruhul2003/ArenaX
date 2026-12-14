@@ -33,7 +33,7 @@ export default function ScrollToTopButton() {
                     <WavyButton
                         onClick={scrollToTop}
                         aria-label="Scroll back to top"
-                        className="w-12 h-12 rounded-full shadow-xl shadow-[#00D4FF]/25"
+                        className="w-12 h-12 rounded-full shadow-xl shadow-[#10E88A]/25"
                     >
                         <ArrowUp size={20} />
                     </WavyButton>

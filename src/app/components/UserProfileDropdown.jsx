@@ -43,12 +43,12 @@ const UserProfileDropdown = ({ user }) => {
                     <Image
                         src={user.image}
                         alt={user.name || 'User'}
-                        className="w-9 h-9 rounded-lg object-cover ring-2 ring-[#00D4FF]/20"
+                        className="w-9 h-9 rounded-lg object-cover ring-2 ring-[#10E88A]/20"
                         width={36}
                         height={36}
                     />
                 ) : (
-                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00D4FF] to-[#00B8E0] text-[#031637] font-bold text-sm flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#10E88A] to-[#0CC474] text-[#070B0E] font-bold text-sm flex items-center justify-center">
                         {userInitials}
                     </div>
                 )}
@@ -69,7 +69,7 @@ const UserProfileDropdown = ({ user }) => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.96 }}
                         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute right-0 mt-2 w-56 bg-[#0A1F3D] border border-white/10 rounded-2xl shadow-2xl py-2 z-50"
+                        className="absolute right-0 mt-2 w-56 bg-[#10171D] border border-white/10 rounded-2xl shadow-2xl py-2 z-50"
                     >
                         <div className="px-4 py-3 border-b border-white/10">
                             <p className="text-xs text-white/40 font-medium tracking-wider uppercase">Signed in as</p>

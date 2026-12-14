@@ -13,7 +13,7 @@ export default function OfferCard({ offer }) {
     };
 
     return (
-        <StaggerCard className="group bg-[#031637] flex flex-col justify-between rounded-3xl overflow-hidden border border-white/10 hover:border-[#00D4FF]/40 transition-colors duration-300">
+        <StaggerCard className="group bg-[#070B0E] flex flex-col justify-between rounded-3xl overflow-hidden border border-white/10 hover:border-[#10E88A]/40 transition-colors duration-300">
             <div className="relative h-56 overflow-hidden">
                 <Image
                     src={offer.image}
@@ -32,7 +32,7 @@ export default function OfferCard({ offer }) {
                 <h3 className="text-lg font-semibold text-white">
                     {offer.title}
                 </h3>
-                <p className="text-[#00D4FF] text-sm font-medium mt-1">{offer.subtitle}</p>
+                <p className="text-[#10E88A] text-sm font-medium mt-1">{offer.subtitle}</p>
 
                 <p className="text-white/65 text-sm mt-3 leading-relaxed flex-1">
                     {offer.description}

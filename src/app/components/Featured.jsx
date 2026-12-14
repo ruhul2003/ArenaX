@@ -44,7 +44,7 @@ const FeaturedFacilities = () => {
     const featuredFacilities = facilities.slice(0, 4);
 
     return (
-        <div className="bg-[#031637] py-16">
+        <div className="bg-[#070B0E] py-16">
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header Section */}
                 <FadeInSection className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">

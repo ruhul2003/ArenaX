@@ -136,15 +136,15 @@ export default function MyBookingsPage() {
 
     if (isAuthPending || (user && isLoading)) {
         return (
-            <div className="min-h-screen bg-[#031637] flex items-center justify-center">
-                <Loader2 className="w-10 h-10 text-[#00D4FF] animate-spin" />
+            <div className="min-h-screen bg-[#070B0E] flex items-center justify-center">
+                <Loader2 className="w-10 h-10 text-[#10E88A] animate-spin" />
             </div>
         );
     }
 
     if (!user) {
         return (
-            <div className="min-h-screen bg-[#031637] text-slate-200 py-16 px-6 flex flex-col items-center justify-center gap-4">
+            <div className="min-h-screen bg-[#070B0E] text-slate-200 py-16 px-6 flex flex-col items-center justify-center gap-4">
                 <AlertTriangle size={40} className="text-amber-400" />
                 <h1 className="text-2xl font-bold">Authentication Required</h1>
                 <p className="text-white/60">Please sign in to view your dynamic booking history dashboard layouts.</p>
@@ -153,7 +153,7 @@ export default function MyBookingsPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[#031637] text-slate-200 py-16 px-6">
+        <div className="min-h-screen bg-[#070B0E] text-slate-200 py-16 px-6">
             <div className="max-w-5xl mx-auto">
                 <div className="mb-8">
                     <WavyButton
@@ -170,8 +170,8 @@ export default function MyBookingsPage() {
                         <h1 className="text-4xl font-extrabold text-white tracking-tight">Reservation Dashboard</h1>
                         <p className="text-white/60 mt-1">Review, track, and verify your booked sporting sessions.</p>
                     </div>
-                    <div className="flex items-center gap-2 bg-[#0A1F3D] px-4 py-2 rounded-xl border border-white/5 text-sm self-start">
-                        <ShieldCheck className="text-[#00D4FF]" size={18} />
+                    <div className="flex items-center gap-2 bg-[#10171D] px-4 py-2 rounded-xl border border-white/5 text-sm self-start">
+                        <ShieldCheck className="text-[#10E88A]" size={18} />
                         <span className="text-white/80 font-medium">Verified Bookings Only</span>
                     </div>
                 </div>
@@ -184,7 +184,7 @@ export default function MyBookingsPage() {
                 )}
 
                 {bookings.length === 0 ? (
-                    <div className="border border-white/10 rounded-3xl p-16 text-center bg-[#0A1F3D]/40">
+                    <div className="border border-white/10 rounded-3xl p-16 text-center bg-[#10171D]/40">
                         <p className="text-white/50 text-lg">No active reservations found.</p>
                     </div>
                 ) : (
@@ -206,11 +206,11 @@ export default function MyBookingsPage() {
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, x: -24 }}
                                         transition={{ duration: 0.25 }}
-                                        className={`bg-[#0A1F3D] border rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300 flex flex-col md:flex-row shadow-xl relative ${
+                                        className={`bg-[#10171D] border rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300 flex flex-col md:flex-row shadow-xl relative ${
                                             isCancelled ? 'border-white/5 opacity-60' : 'border-white/5'
                                         }`}
                                     >
-                                        <div className="relative w-full md:w-64 h-48 md:h-auto bg-[#031637] flex-shrink-0">
+                                        <div className="relative w-full md:w-64 h-48 md:h-auto bg-[#070B0E] flex-shrink-0">
                                             <Image
                                                 src={facilityImage}
                                                 alt={facilityName}
@@ -227,7 +227,7 @@ export default function MyBookingsPage() {
                                                         <h3 className="text-2xl font-bold text-white tracking-tight">{facilityName}</h3>
                                                         <div className="flex flex-wrap items-center gap-2 mt-1.5">
                                                             {facilityType && (
-                                                                <span className="inline-flex items-center gap-1 text-xs text-[#00D4FF] bg-[#00D4FF]/10 px-2.5 py-0.5 rounded-full font-semibold border border-[#00D4FF]/20">
+                                                                <span className="inline-flex items-center gap-1 text-xs text-[#10E88A] bg-[#10E88A]/10 px-2.5 py-0.5 rounded-full font-semibold border border-[#10E88A]/20">
                                                                     <Tag size={12} /> {facilityType}
                                                                 </span>
                                                             )}
@@ -245,15 +245,15 @@ export default function MyBookingsPage() {
 
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 border-t border-white/5 pt-5">
                                                     <div className="flex items-center gap-3 text-white/70 text-sm">
-                                                        <Calendar size={16} className="text-[#00D4FF]" />
+                                                        <Calendar size={16} className="text-[#10E88A]" />
                                                         <span><strong className="text-white/40 font-normal">Date:</strong> {b.date}</span>
                                                     </div>
                                                     <div className="flex items-center gap-3 text-white/70 text-sm">
-                                                        <Clock size={16} className="text-[#00D4FF]" />
+                                                        <Clock size={16} className="text-[#10E88A]" />
                                                         <span><strong className="text-white/40 font-normal">Selected Slot:</strong> {b.slot || b.timeSlot}</span>
                                                     </div>
                                                     <div className="flex items-center gap-3 text-white/70 text-sm sm:col-span-2">
-                                                        <CreditCard size={16} className="text-[#00D4FF]" />
+                                                        <CreditCard size={16} className="text-[#10E88A]" />
                                                         <span><strong className="text-white/40 font-normal">Total Bill:</strong> ৳{totalPrice}</span>
                                                     </div>
                                                 </div>

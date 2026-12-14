@@ -131,15 +131,15 @@ const ManageMyFacilities = () => {
 
     if (isAuthLoading) {
         return (
-            <div className="min-h-screen bg-[#031637] flex items-center justify-center">
-                <Loader2 className="w-10 h-10 text-[#00D4FF] animate-spin" />
+            <div className="min-h-screen bg-[#070B0E] flex items-center justify-center">
+                <Loader2 className="w-10 h-10 text-[#10E88A] animate-spin" />
             </div>
         );
     }
 
     if (!user) {
         return (
-            <div className="min-h-screen bg-[#031637] text-slate-200 py-16 px-6 flex flex-col items-center justify-center gap-4">
+            <div className="min-h-screen bg-[#070B0E] text-slate-200 py-16 px-6 flex flex-col items-center justify-center gap-4">
                 <AlertTriangle size={40} className="text-amber-400" />
                 <h1 className="text-2xl font-bold">Authentication Required</h1>
                 <p className="text-white/60">Please sign in to view your personalized facility dashboard tracking records.</p>
@@ -148,7 +148,7 @@ const ManageMyFacilities = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#031637] text-white py-12 px-6">
+        <div className="min-h-screen bg-[#070B0E] text-white py-12 px-6">
             <div className="max-w-6xl mx-auto">
                 <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-10">
                     <div>
@@ -171,16 +171,16 @@ const ManageMyFacilities = () => {
                 )}
 
                 {isLoadingData ? (
-                    <div className="bg-[#0A1F3D] border border-white/10 rounded-3xl p-16 flex flex-col items-center justify-center gap-3">
-                        <Loader2 className="w-8 h-8 text-[#00D4FF] animate-spin" />
+                    <div className="bg-[#10171D] border border-white/10 rounded-3xl p-16 flex flex-col items-center justify-center gap-3">
+                        <Loader2 className="w-8 h-8 text-[#10E88A] animate-spin" />
                         <p className="text-white/50 text-sm">Retrieving listed items...</p>
                     </div>
                 ) : facilities.length === 0 ? (
-                    <div className="bg-[#0A1F3D] border border-white/10 rounded-3xl p-16 text-center">
+                    <div className="bg-[#10171D] border border-white/10 rounded-3xl p-16 text-center">
                         <p className="text-xl text-white/50">You have not listed any facilities yet.</p>
                     </div>
                 ) : (
-                    <div className="bg-[#0A1F3D] border border-white/10 rounded-3xl overflow-x-auto shadow-2xl">
+                    <div className="bg-[#10171D] border border-white/10 rounded-3xl overflow-x-auto shadow-2xl">
                         <table className="w-full text-left border-collapse">
                             <thead className="bg-white/5 border-b border-white/10 text-white/50 text-xs uppercase tracking-wider">
                                 <tr>
@@ -205,7 +205,7 @@ const ManageMyFacilities = () => {
                                         >
                                             <td className="p-6">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#031637] border border-white/10 flex-shrink-0 relative group-hover:border-[#00D4FF]/40 transition">
+                                                    <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#070B0E] border border-white/10 flex-shrink-0 relative group-hover:border-[#10E88A]/40 transition">
                                                         {f.image ? (
                                                             <Image
                                                                 src={f.image}
@@ -221,7 +221,7 @@ const ManageMyFacilities = () => {
                                                         )}
                                                     </div>
                                                     <div>
-                                                        <div className="font-bold text-lg group-hover:text-[#00D4FF] transition">{f.name}</div>
+                                                        <div className="font-bold text-lg group-hover:text-[#10E88A] transition">{f.name}</div>
                                                         <div className="text-sm text-white/50 flex items-center gap-1 mt-1">
                                                             <MapPin size={14} className="text-white/40" /> {f.location}
                                                         </div>
@@ -237,12 +237,12 @@ const ManageMyFacilities = () => {
 
                                             <td className="p-6">
                                                 <div className="flex items-center gap-2 text-white/80">
-                                                    <Users size={16} className="text-[#00D4FF]/70" />
+                                                    <Users size={16} className="text-[#10E88A]/70" />
                                                     <span>{f.capacity || 'N/A'}</span>
                                                 </div>
                                             </td>
 
-                                            <td className="p-6 font-bold text-[#00D4FF] text-lg">
+                                            <td className="p-6 font-bold text-[#10E88A] text-lg">
                                                 ৳{f.price_per_hour || f.pricePerHour}
                                             </td>
 

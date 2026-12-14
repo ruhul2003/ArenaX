@@ -52,7 +52,7 @@ function LoginForm() {
     };
 
     return (
-        <div className="min-h-screen bg-[#031637] flex items-center justify-center px-6 py-12">
+        <div className="min-h-screen bg-[#070B0E] flex items-center justify-center px-6 py-12">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -61,12 +61,12 @@ function LoginForm() {
             >
                 <div className="text-center mb-8">
                     <h1 className="text-3xl font-bold text-white tracking-tight">
-                        Arena<span className="text-[#00D4FF]">X</span>
+                        Arena<span className="text-[#10E88A]">X</span>
                     </h1>
                     <p className="text-white/65 mt-1.5 text-sm">Welcome back</p>
                 </div>
 
-                <div className="bg-[#0A1F3D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl space-y-6">
+                <div className="bg-[#10171D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl space-y-6">
                     <form onSubmit={onSubmit} className="space-y-6">
                         <div>
                             <label className="block text-white/80 text-sm font-medium mb-2">Email Address</label>
@@ -74,7 +74,7 @@ function LoginForm() {
                                 type="email"
                                 name="email"
                                 placeholder="you@example.com"
-                                className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] transition"
+                                className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A] transition"
                                 required
                             />
                         </div>
@@ -86,7 +86,7 @@ function LoginForm() {
                                     type={showPassword ? 'text' : 'password'}
                                     name="password"
                                     placeholder="Enter your password"
-                                    className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] transition pr-14"
+                                    className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A] transition pr-14"
                                     required
                                 />
                                 <button
@@ -144,7 +144,7 @@ function LoginForm() {
 
                 <p className="text-center text-white/50 text-sm mt-8">
                     Do not have an account?{' '}
-                    <Link href="/signup" className="text-[#00D4FF] hover:underline font-medium">
+                    <Link href="/signup" className="text-[#10E88A] hover:underline font-medium">
                         Sign up
                     </Link>
                 </p>
@@ -155,7 +155,7 @@ function LoginForm() {
 
 export default function LoginPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-[#031637] flex items-center justify-center text-white">Loading...</div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[#070B0E] flex items-center justify-center text-white">Loading...</div>}>
             <LoginForm />
         </Suspense>
     );

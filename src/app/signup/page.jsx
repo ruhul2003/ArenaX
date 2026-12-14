@@ -64,7 +64,7 @@ const SignupPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#031637] flex items-center justify-center px-6 py-12">
+        <div className="min-h-screen bg-[#070B0E] flex items-center justify-center px-6 py-12">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -73,12 +73,12 @@ const SignupPage = () => {
             >
                 <div className="text-center mb-8">
                     <h1 className="text-3xl font-bold text-white tracking-tight">
-                        Arena<span className="text-[#00D4FF]">X</span>
+                        Arena<span className="text-[#10E88A]">X</span>
                     </h1>
                     <p className="text-white/65 mt-1.5 text-sm">Create your account</p>
                 </div>
 
-                <div className="bg-[#0A1F3D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl space-y-6">
+                <div className="bg-[#10171D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl space-y-6">
                     <form onSubmit={onSubmit} className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
@@ -89,7 +89,7 @@ const SignupPage = () => {
                                     type="text"
                                     name="name"
                                     placeholder="John Doe"
-                                    className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF]"
+                                    className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A]"
                                     required
                                 />
                             </div>
@@ -102,7 +102,7 @@ const SignupPage = () => {
                                     type="email"
                                     name="email"
                                     placeholder="you@example.com"
-                                    className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF]"
+                                    className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A]"
                                     required
                                 />
                             </div>
@@ -116,7 +116,7 @@ const SignupPage = () => {
                                         type={showPassword ? 'text' : 'password'}
                                         name="password"
                                         placeholder="Create password"
-                                        className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF] pr-14"
+                                        className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A] pr-14"
                                         required
                                     />
                                     <button
@@ -139,7 +139,7 @@ const SignupPage = () => {
                                     type="url"
                                     name="image"
                                     placeholder="https://example.com/photo.jpg"
-                                    className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D4FF]"
+                                    className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/40 focus:outline-none focus:border-[#10E88A]"
                                 />
                             </div>
                         </div>
@@ -190,7 +190,7 @@ const SignupPage = () => {
                     Already have an account?{' '}
                     <Link
                         href="/login"
-                        className="text-[#00D4FF] hover:underline font-medium"
+                        className="text-[#10E88A] hover:underline font-medium"
                     >
                         Sign in
                     </Link>

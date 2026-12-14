@@ -123,7 +123,7 @@ const AddFacilityPage = () => {
 
     if (!user) {
         return (
-            <div className="min-h-screen bg-[#031637] text-white px-6 py-12 flex flex-col justify-center items-center gap-4">
+            <div className="min-h-screen bg-[#070B0E] text-white px-6 py-12 flex flex-col justify-center items-center gap-4">
                 <AlertTriangle size={48} className="text-amber-400 animate-pulse" />
                 <h1 className="text-2xl font-bold tracking-tight">Access Denied</h1>
                 <p className="text-white/60 text-center max-w-sm">
@@ -141,7 +141,7 @@ const AddFacilityPage = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#031637] text-white px-6 py-12 flex justify-center items-center">
+        <div className="min-h-screen bg-[#070B0E] text-white px-6 py-12 flex justify-center items-center">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -150,14 +150,14 @@ const AddFacilityPage = () => {
             >
                 <div className="mb-10 text-center md:text-left">
                     <h1 className="text-4xl font-bold tracking-tight">
-                        Add New <span className="text-[#00D4FF]">Facility</span>
+                        Add New <span className="text-[#10E88A]">Facility</span>
                     </h1>
                     <p className="text-white/60 mt-2">
                         List a new venue, turf, court, or arena on the ArenaX platform.
                     </p>
                 </div>
 
-                <div className="bg-[#0A1F3D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+                <div className="bg-[#10171D] rounded-3xl p-8 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
                     {success ? (
                         <motion.div
                             initial={{ opacity: 0, scale: 0.92 }}
@@ -165,14 +165,14 @@ const AddFacilityPage = () => {
                             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                             className="py-16 flex flex-col items-center justify-center space-y-4"
                         >
-                            <CheckCircle size={80} className="text-[#00D4FF] animate-bounce" />
+                            <CheckCircle size={80} className="text-[#10E88A] animate-bounce" />
                             <h2 className="text-2xl font-bold">Facility Listed Successfully!</h2>
                             <p className="text-white/60 text-center">Redirecting you to your facilities dashboard...</p>
                         </motion.div>
                     ) : (
                         <form onSubmit={handleSubmit} className="space-y-8">
                             <div>
-                                <h3 className="text-lg font-semibold text-[#00D4FF] mb-4 flex items-center gap-2">
+                                <h3 className="text-lg font-semibold text-[#10E88A] mb-4 flex items-center gap-2">
                                     <Activity size={18} /> Basic Information
                                 </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -184,7 +184,7 @@ const AddFacilityPage = () => {
                                             value={formData.name}
                                             onChange={handleChange}
                                             placeholder="e.g., Premium Indoor Football Turf"
-                                            className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition"
+                                            className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition"
                                             required
                                         />
                                     </div>
@@ -195,7 +195,7 @@ const AddFacilityPage = () => {
                                             name="facility_type"
                                             value={formData.facility_type}
                                             onChange={handleChange}
-                                            className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white focus:outline-none focus:border-[#00D4FF] transition"
+                                            className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white focus:outline-none focus:border-[#10E88A] transition"
                                         >
                                             <option value="Cricket Ground">Cricket Ground</option>
                                             <option value="Badminton">Badminton Court</option>
@@ -207,7 +207,7 @@ const AddFacilityPage = () => {
                             </div>
 
                             <div>
-                                <h3 className="text-lg font-semibold text-[#00D4FF] mb-4 flex items-center gap-2">
+                                <h3 className="text-lg font-semibold text-[#10E88A] mb-4 flex items-center gap-2">
                                     <MapPin size={18} /> Logistics, Capacity &amp; Pricing
                                 </h3>
 
@@ -221,7 +221,7 @@ const AddFacilityPage = () => {
                                                 value={formData.location}
                                                 onChange={handleChange}
                                                 placeholder="e.g., Uttara, Dhaka"
-                                                className="w-full pl-12 pr-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition"
+                                                className="w-full pl-12 pr-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition"
                                                 required
                                             />
                                             <MapPin size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
@@ -236,7 +236,7 @@ const AddFacilityPage = () => {
                                             value={formData.capacity}
                                             onChange={handleChange}
                                             placeholder="e.g., 22"
-                                            className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition"
+                                            className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition"
                                             required
                                         />
                                     </div>
@@ -249,7 +249,7 @@ const AddFacilityPage = () => {
                                             value={formData.price_per_hour}
                                             onChange={handleChange}
                                             placeholder="e.g., 1500"
-                                            className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition"
+                                            className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition"
                                             required
                                             min="1"
                                         />
@@ -264,7 +264,7 @@ const AddFacilityPage = () => {
                                                 value={formData.booking_count}
                                                 onChange={handleChange}
                                                 placeholder="0"
-                                                className="w-full pl-12 pr-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition"
+                                                className="w-full pl-12 pr-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition"
                                                 min="0"
                                             />
                                             <Hash size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
@@ -274,7 +274,7 @@ const AddFacilityPage = () => {
                             </div>
 
                             <div>
-                                <h3 className="text-lg font-semibold text-[#00D4FF] mb-3 flex items-center gap-2">
+                                <h3 className="text-lg font-semibold text-[#10E88A] mb-3 flex items-center gap-2">
                                     <Upload size={18} /> Facility Display Image URL
                                 </h3>
                                 <p className="text-xs text-white/50 mb-3">Provide a hosted image link showing your arena or court turf layout.</p>
@@ -286,12 +286,12 @@ const AddFacilityPage = () => {
                                     required
                                     onChange={handleChange}
                                     placeholder="https://images.unsplash.com/your-photo-path.jpg"
-                                    className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition"
+                                    className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition"
                                 />
                             </div>
 
                             <div>
-                                <h3 className="text-lg font-semibold text-[#00D4FF] mb-4 flex items-center gap-2">
+                                <h3 className="text-lg font-semibold text-[#10E88A] mb-4 flex items-center gap-2">
                                     <FileText size={18} /> Descriptions &amp; Protocols
                                 </h3>
                                 <div className="space-y-6">
@@ -303,7 +303,7 @@ const AddFacilityPage = () => {
                                             value={formData.description}
                                             onChange={handleChange}
                                             placeholder="Describe the condition, sizing, ventilation, lighting types, and seating accommodation options of the facility..."
-                                            className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition resize-none"
+                                            className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition resize-none"
                                             required
                                         />
                                     </div>
@@ -316,7 +316,7 @@ const AddFacilityPage = () => {
                                             value={formData.rules}
                                             onChange={handleChange}
                                             placeholder="e.g., Proper sports shoes required. Cancel up to 24 hours in advance. No outside food items allowed inside the cage."
-                                            className="w-full px-5 py-4 bg-[#031637] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#00D4FF] transition resize-none"
+                                            className="w-full px-5 py-4 bg-[#070B0E] border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#10E88A] transition resize-none"
                                             required
                                         />
                                     </div>

@@ -24,7 +24,7 @@ const Offers = () => {
             discount: '25%',
             validity: 'Daily Offer',
             image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018',
-            color: 'from-[#00D4FF] to-cyan-400',
+            color: 'from-[#10E88A] to-emerald-400',
         },
         {
             id: 3,
@@ -39,12 +39,12 @@ const Offers = () => {
     ];
 
     return (
-        <div className="py-20 bg-[#0A1F3D]">
+        <div className="py-20 bg-[#10171D]">
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header */}
                 <FadeInSection className="text-center mb-12">
                     <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                        Special <span className="text-[#00D4FF]">Offers</span>
+                        Special <span className="text-[#10E88A]">Offers</span>
                     </h2>
                     <p className="text-white/65 mt-2 text-sm md:text-base">
                         Grab these limited time deals and play more for less

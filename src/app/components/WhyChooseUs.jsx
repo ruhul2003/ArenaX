@@ -30,12 +30,12 @@ const WhyChooseUs = () => {
     ];
 
     return (
-        <div className="py-20 w-full mx-auto bg-[#031637]">
+        <div className="py-20 w-full mx-auto bg-[#070B0E]">
             <div className="max-w-9/12 mx-auto px-6">
                 {/* Heading */}
                 <FadeInSection className="text-center mb-12">
                     <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                        Why Choose <span className="text-[#00D4FF]">ArenaX</span>
+                        Why Choose <span className="text-[#10E88A]">ArenaX</span>
                     </h2>
                     <p className="text-white/65 mt-2 text-sm md:text-base max-w-xl mx-auto">
                         We make sports venue booking simple, reliable, and enjoyable
@@ -46,12 +46,12 @@ const WhyChooseUs = () => {
                     {features.map((feature, index) => (
                         <StaggerCard
                             key={index}
-                            className="bg-[#0A1F3D] border border-white/10 hover:border-[#00D4FF]/30 rounded-3xl p-8 transition-colors duration-300 group"
+                            className="bg-[#10171D] border border-white/10 hover:border-[#10E88A]/30 rounded-3xl p-8 transition-colors duration-300 group"
                         >
                             <motion.div
                                 whileHover={{ rotate: [0, -8, 8, 0], scale: 1.1 }}
                                 transition={{ duration: 0.4 }}
-                                className="text-[#00D4FF] mb-6 w-fit"
+                                className="text-[#10E88A] mb-6 w-fit"
                             >
                                 {feature.icon}
                             </motion.div>

@@ -6,21 +6,21 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const VARIANTS = {
     primary: {
-        base: 'bg-[#00D4FF] text-[#031637] shadow-lg shadow-[#00D4FF]/15',
+        base: 'bg-[#10E88A] text-[#070B0E] shadow-lg shadow-[#10E88A]/15',
         waveBack: 'rgba(255, 255, 255, 0.45)',
         waveFront: '#ffffff',
-        hoverText: 'text-[#031637]',
+        hoverText: 'text-[#070B0E]',
     },
     outline: {
         base: 'bg-transparent text-white border border-white/15',
-        waveBack: 'rgba(0, 212, 255, 0.35)',
-        waveFront: '#00D4FF',
-        hoverText: 'text-[#031637]',
+        waveBack: 'rgba(16, 232, 138, 0.35)',
+        waveFront: '#10E88A',
+        hoverText: 'text-[#070B0E]',
     },
     ghost: {
         base: 'bg-white/5 text-white border border-white/10',
-        waveBack: 'rgba(0, 212, 255, 0.16)',
-        waveFront: 'rgba(0, 212, 255, 0.28)',
+        waveBack: 'rgba(16, 232, 138, 0.16)',
+        waveFront: 'rgba(16, 232, 138, 0.28)',
         hoverText: 'text-white',
     },
     danger: {

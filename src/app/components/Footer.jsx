@@ -13,14 +13,14 @@ function Footer() {
     ];
 
     return (
-        <div className="bg-[#031637] text-white">
+        <div className="bg-[#070B0E] text-white">
             <FadeInSection className="w-full border-t border-white/10 md:w-4/5 mx-auto px-6 py-16">
                 {/* TOP GRID */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-12 lg:gap-8 mb-12">
                     {/* BRAND */}
                     <div className="sm:col-span-2 md:col-span-3 lg:col-span-2">
                         <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">
-                            Arena<span className="text-[#00D4FF]">X</span>
+                            Arena<span className="text-[#10E88A]">X</span>
                         </h1>
 
                         <p className="text-[#777] text-sm mt-4 leading-relaxed max-w-sm">
@@ -87,7 +87,7 @@ function Footer() {
                         <h1 className="text-base font-semibold">Contact Us</h1>
                         <div className="mt-4 flex flex-col gap-4 text-[#777] text-sm">
                             <div className="flex items-start gap-3">
-                                <MdEmail size={20} className="text-[#00D4FF] mt-0.5" />
+                                <MdEmail size={20} className="text-[#10E88A] mt-0.5" />
                                 <div>
                                     <p className="text-white font-medium">Email</p>
                                     <p className="hover:text-white transition-colors cursor-pointer">support@arenax.com</p>
@@ -95,7 +95,7 @@ function Footer() {
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <MdPhone size={20} className="text-[#00D4FF] mt-0.5" />
+                                <MdPhone size={20} className="text-[#10E88A] mt-0.5" />
                                 <div>
                                     <p className="text-white font-medium">Phone</p>
                                     <p className="hover:text-white transition-colors cursor-pointer">+880 1234-567890</p>
@@ -103,7 +103,7 @@ function Footer() {
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <MdLocationOn size={20} className="text-[#00D4FF] mt-0.5" />
+                                <MdLocationOn size={20} className="text-[#10E88A] mt-0.5" />
                                 <div>
                                     <p className="text-white font-medium">Location</p>
                                     <p>Dhaka, Bangladesh</p>

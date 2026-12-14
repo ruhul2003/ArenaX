@@ -27,12 +27,12 @@ const NavBar = () => {
     const visibleLinks = navLinks.filter((item) => !item.protected || Boolean(user));
 
     return (
-        <div className="bg-[#031637]/95 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
+        <div className="bg-[#070B0E]/95 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
             <nav className="max-w-7xl mx-auto px-5 md:px-6 py-3 md:py-4">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="text-xl md:text-2xl font-bold text-white tracking-tight">
-                        Arena<span className="text-[#00D4FF]">X</span>
+                        Arena<span className="text-[#10E88A]">X</span>
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -44,7 +44,7 @@ const NavBar = () => {
                                     <Link
                                         href={item.href}
                                         className={`text-sm font-medium transition duration-200 ${
-                                            isActive ? 'text-[#00D4FF]' : 'hover:text-[#00D4FF]'
+                                            isActive ? 'text-[#10E88A]' : 'hover:text-[#10E88A]'
                                         }`}
                                     >
                                         {item.label}
@@ -52,7 +52,7 @@ const NavBar = () => {
                                     {isActive && (
                                         <motion.span
                                             layoutId="navbar-active-underline"
-                                            className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#00D4FF]"
+                                            className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#10E88A]"
                                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                         />
                                     )}
@@ -113,7 +113,7 @@ const NavBar = () => {
                                         <Link
                                             href={item.href}
                                             className={`block py-2 ${
-                                                pathname === item.href ? 'text-[#00D4FF] font-semibold' : ''
+                                                pathname === item.href ? 'text-[#10E88A] font-semibold' : ''
                                             }`}
                                             onClick={() => setIsMobileMenuOpen(false)}
                                         >
@@ -129,12 +129,12 @@ const NavBar = () => {
                                     <div className="flex flex-col gap-4">
                                         <Link
                                             href="/profile"
-                                            className="flex items-center gap-3 p-3 bg-[#0A1F3D] rounded-xl border border-white/5"
+                                            className="flex items-center gap-3 p-3 bg-[#10171D] rounded-xl border border-white/5"
                                             onClick={() => setIsMobileMenuOpen(false)}
                                         >
-                                            <Avatar className="w-10 h-10 border border-[#00D4FF]/30">
+                                            <Avatar className="w-10 h-10 border border-[#10E88A]/30">
                                                 <Avatar.Image referrerPolicy="no-referrer" alt={user?.name || 'User'} src={user?.image} />
-                                                <Avatar.Fallback className="bg-[#031637] text-[#00D4FF] font-bold">
+                                                <Avatar.Fallback className="bg-[#070B0E] text-[#10E88A] font-bold">
                                                     {user?.name?.charAt(0).toUpperCase()}
                                                 </Avatar.Fallback>
                                             </Avatar>

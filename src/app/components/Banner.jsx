@@ -13,9 +13,9 @@ const Banner = () => {
     ];
 
     return (
-        <section className="relative min-h-[68vh] md:min-h-[72vh] flex items-center justify-center bg-[#031637] overflow-hidden">
+        <section className="relative min-h-screen flex items-center justify-center bg-[#070B0E] overflow-hidden">
             {/* Subtle ambient glow */}
-            <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] bg-[#00D4FF]/10 rounded-full blur-[120px]" />
+            <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-[#10E88A]/10 rounded-full blur-[130px]" />
 
             {/* Content */}
             <div className="relative max-w-3xl mx-auto px-6 py-16 md:py-20 text-center">
@@ -23,7 +23,7 @@ const Banner = () => {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-xs font-medium uppercase tracking-[0.2em] text-[#00D4FF]/90 mb-4"
+                    className="text-xs font-medium uppercase tracking-[0.2em] text-[#10E88A]/90 mb-4"
                 >
                     Book. Play. Repeat.
                 </motion.p>
@@ -35,7 +35,7 @@ const Banner = () => {
                     className="text-3xl sm:text-4xl md:text-[2.75rem] font-semibold text-white leading-[1.18] tracking-tight"
                 >
                     Every Match Deserves{' '}
-                    <span className="text-[#00D4FF]">The Perfect Field.</span>
+                    <span className="text-[#10E88A]">The Perfect Field.</span>
                 </motion.h1>
 
                 <motion.p

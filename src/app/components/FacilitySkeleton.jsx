@@ -17,15 +17,15 @@ export default function FacilitySkeleton({ count = 4 }) {
                         delay: index * 0.12,
                         ease: 'easeInOut',
                     }}
-                    className="bg-[#0A1F3D] rounded-3xl overflow-hidden border border-white/5 flex flex-col"
+                    className="bg-[#10171D] rounded-3xl overflow-hidden border border-white/5 flex flex-col"
                 >
-                    <div className="h-56 bg-[#031637]/80" />
+                    <div className="h-56 bg-[#070B0E]/80" />
                     <div className="p-6 space-y-4">
                         <div className="h-6 bg-white/10 rounded-lg w-3/4" />
                         <div className="h-4 bg-white/5 rounded-lg w-1/2" />
                         <div className="flex justify-between pt-2">
                             <div className="h-5 bg-white/10 rounded-md w-12" />
-                            <div className="h-6 bg-[#00D4FF]/20 rounded-md w-20" />
+                            <div className="h-6 bg-[#10E88A]/20 rounded-md w-20" />
                         </div>
                         <div className="h-12 bg-white/10 rounded-2xl w-full mt-2" />
                     </div>
